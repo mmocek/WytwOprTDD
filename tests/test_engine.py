@@ -5,7 +5,7 @@ from calculator.engine import ArithmeticEngine
 def engine():
     return ArithmeticEngine()
 
-# zadanie 1 - testy add
+# zadanie 2 - testy add
 def test_add_returns_sum_of_two_positive_numbers(engine):
     assert engine.add(2, 3) == 5
 
@@ -16,7 +16,7 @@ def test_add_returns_zero_for_two_zeros(engine):
 def test_add_returns_sum_of_negative_and_positive_number(engine):
     assert engine.add(-5, 3) == -2
 
-# zadanie 2 - testy subtract
+# zadanie 3 - testy subtract
 
 def test_subtract_returns_difference_of_two_positive_numbers(engine):
     assert engine.subtract(10,3) == 7
@@ -29,3 +29,16 @@ def test_subtract_with_zero_returns_original_number(engine):
 
 def test_subtract_large_numbers_near_qword_boundary(engine):
         assert engine.subtract(2**63 - 1, 1) == 2**63 - 2
+
+# zadanie 3 - testy multiply
+def test_multiply_returns_product_of_two_positive_numbers(engine):
+        assert engine.multiply(6, 7) == 42
+
+def test_multiply_positive_and_negative_number(engine):
+     assert engine.multiply(-5, 5) == -25
+
+def test_multiply_by_zero_returns_zero(engine):
+    assert engine.multiply(123, 0) == 0
+
+def test_multiply_large_numbers_near_qword_boundary(engine):
+        assert engine.multiply(2**62 - 1, 2) == 2**63 - 2
