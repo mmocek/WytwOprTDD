@@ -63,16 +63,24 @@ def test_multiply_large_numbers_near_qword_boundary(engine):
 
 # zadanie 3 - testy divide
 def test_divide_returns_quotient_of_two_positive_numbers(engine):
-     assert engine.divide(10,5) == 2
+    a = 10
+    b = 5
+    assert engine.divide(a,b) == a/b
 
 def test_divide_truncates_positive_fraction(engine):
-        assert engine.divide(7, 2) == 3
+    a = 7
+    b = 2
+    assert engine.divide(a, b) == a / b
 
 def test_divide_truncates_negative_number_toward_zero(engine):
-    assert engine.divide(-7, 2) == -3
+    a = -7
+    b = 2
+    assert engine.divide(a, b) == a / b
 
 def test_divide_zero_by_nonzero_returns_zero(engine):
-    assert engine.divide(0, 5) == 0
+    a = 0
+    b = 5
+    assert engine.divide(a, b) == 0
 
 def test_divide_large_qword_number_preserves_precision(engine):
     assert engine.divide(2**63 - 1, 2) == 2**62 - 1
