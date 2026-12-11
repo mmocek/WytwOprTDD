@@ -70,12 +70,12 @@ def test_divide_returns_quotient_of_two_positive_numbers(engine):
 def test_divide_truncates_positive_fraction(engine):
     a = 7
     b = 2
-    assert engine.divide(a, b) == a / b
+    assert engine.divide(a, b) == 3
 
 def test_divide_truncates_negative_number_toward_zero(engine):
     a = -7
     b = 2
-    assert engine.divide(a, b) == a / b
+    assert engine.divide(a, b) == -3
 
 def test_divide_zero_by_nonzero_returns_zero(engine):
     a = 0
