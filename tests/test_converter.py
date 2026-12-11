@@ -16,3 +16,5 @@ def test_convert_dec_to_hex_0(converter):
 def test_convert_dec_to_hex_16(converter):
     assert converter.convert_dec_to_hex(16) == '0x10'
 
+def test_convert_dec_to_hex_minus_1(converter):
+    assert converter.convert_dec_to_hex(-1) == '0xff'
