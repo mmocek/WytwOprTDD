@@ -6,31 +6,33 @@ import ctypes
 def converter():
     return BaseConverter()
 
-# zadanie 1 - testy (int -> hex) 
+# zadanie 1 - testy dec to hex
 def test_convert_dec_to_hex_255(converter):
-    assert converter.convert_dec_to_hex(255, "int") == '0xff'
+    assert converter.dec_to_hex(255) == 'FF'
 
 def test_convert_dec_to_hex_0(converter):
-    assert converter.convert_dec_to_hex(0, "int") == '0x0'
+    assert converter.dec_to_hex(0) == '0'
 
 def test_convert_dec_to_hex_16(converter):
-    assert converter.convert_dec_to_hex(16, "int") == '0x10'
+    assert converter.dec_to_hex(16) == '10'
 
 def test_convert_dec_to_hex_minus_1(converter):
-    assert converter.convert_dec_to_hex(-1, "BYTE") == '0xff'
+    assert converter.dec_to_hex(-1, 8) == 'FF'
 
-# zadanie 2 - testy pozostalych
-def test_convert_hex_to_dec_255(converter):
-    assert converter.convert_hex_to_dec('0xff', "int") == 255
+# zadanie 2 - testy hex to dec:
+def test_hex_to_dec_handles_zero_and_typical_values(converter):
+    assert converter.hex_to_dec("0") == 0
+    assert converter.hex_to_dec("2A") == 42
+    assert converter.hex_to_dec("64") == 100
+    assert converter.hex_to_dec("FF") == 255
 
-def test_convert_hex_to_dec_0(converter):
-    assert converter.convert_hex_to_dec('0x0', "int") == 0
 
-def test_convert_hex_to_dec_100(converter):
-    assert converter.convert_hex_to_dec('0x64', "int") == 100
+def test_hex_to_dec_respects_byte_u2_boundaries(converter):
+    assert converter.hex_to_dec("7F", bits=8) == 127
+    assert converter.hex_to_dec("80", bits=8) == -128
+    assert converter.hex_to_dec("FF", bits=8) == -1
 
-def test_convert_hex_to_dec_42(converter):
-    assert converter.convert_hex_to_dec('0x2a', "int") == 42
 
-def test_convert_hex_to_dec_blad(converter):
-    assert converter.convert_hex_to_dec('xsd', "int") == 'blad'
+def test_from_base_rejects_invalid_digits_for_given_base(converter):
+    with pytest.raises(ValueError):
+        converter.from_base("AF", "DEC")
