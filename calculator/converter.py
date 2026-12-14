@@ -54,3 +54,10 @@ class BaseConverter:
 
     def hex_to_dec(self, text: str, bits: int = 64) -> int:
         return self.from_base(text, "HEX", bits=bits)
+
+    def dec_to_bin(self, value: int, bits: int = 64) -> str:
+        return self.to_base(value, "BIN", bits=bits)
+
+    def convert(self, text: str, from_base: str, to_base: str, bits: int = 64) -> str:
+        dec_value = self.from_base(text, from_base, bits=bits)
+        return self.to_base(dec_value, to_base, bits=bits)
