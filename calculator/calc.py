@@ -1,2 +1,33 @@
+from calculator.converter import BaseConverter, validate_word_size
+
+WORD_SIZE_MAP = {
+    "BYTE": 8,
+    "WORD": 16,
+    "DWORD": 32,
+    "QWORD": 64,
+}
+
+
 class ProgrammerCalculator:
-    pass
+    def __init__(self) -> None:
+        self.base: str = "DEC"
+        self.word_size: int = 64
+        self.value: int = 0
+        self.history: list[str] = []
+        self._converter = BaseConverter()
+
+    def set_word_size(self, word_size: int | str) -> None:
+        if isinstance(word_size, str):
+            key = word_size.upper()
+            if key not in WORD_SIZE_MAP:
+                raise ValueError(f"Nieznany rozmiar słowa: {word_size}")
+            self.word_size = WORD_SIZE_MAP[key]
+        else:
+            validate_word_size(word_size)
+            self.word_size = word_size
+
+    def set_value(self, value: int) -> None:
+        self.value = value
+
+    def get_display(self) -> str:
+        return self._converter.to_base(self.value, self.base, bits=self.word_size)
