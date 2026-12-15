@@ -1,4 +1,4 @@
-from calculator.converter import BaseConverter, validate_word_size
+from calculator.converter import BaseConverter, validate_word_size, wrap_to_word_size
 
 WORD_SIZE_MAP = {
     "BYTE": 8,
@@ -27,7 +27,7 @@ class ProgrammerCalculator:
             self.word_size = word_size
 
     def set_value(self, value: int) -> None:
-        self.value = value
+        self.value = wrap_to_word_size(value, self.word_size)
 
     def get_display(self) -> str:
         return self._converter.to_base(self.value, self.base, bits=self.word_size)
