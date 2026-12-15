@@ -36,3 +36,32 @@ def test_byte_truncates_256_to_0(calc):
     calc.set_word_size("BYTE")
     calc.set_value(256)
     assert calc.value == 0
+
+def test_changing_dword_to_byte_truncates_256_to_0(calc):
+    calc.set_word_size("DWORD")
+    calc.set_value(256)
+    assert calc.value == 256
+    calc.set_word_size("BYTE")
+    assert calc.value == 0
+
+
+def test_changing_dword_to_byte_reinterprets_255_and_128_in_u2(calc):
+    calc.set_word_size("DWORD")
+    calc.set_value(255)
+    calc.set_word_size("BYTE")
+    assert calc.value == -1
+
+    calc.set_word_size("DWORD")
+    calc.set_value(128)
+    calc.set_word_size("BYTE")
+    assert calc.value == -128
+
+
+def test_expanding_word_size_preserves_negative_value_sign(calc):
+    calc.set_word_size("BYTE")
+    calc.set_value(-1)
+    calc.set_base("HEX")
+    assert calc.get_display() == "FF"
+    calc.set_word_size("WORD")
+    assert calc.value == -1
+    assert calc.get_display() == "FFFF"

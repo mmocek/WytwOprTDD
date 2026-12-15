@@ -1,4 +1,5 @@
 from calculator.converter import BaseConverter, validate_word_size, wrap_to_word_size
+from calculator.parser import normalize_base
 
 WORD_SIZE_MAP = {
     "BYTE": 8,
@@ -16,6 +17,9 @@ class ProgrammerCalculator:
         self.history: list[str] = []
         self._converter = BaseConverter()
 
+    def set_base(self, base: str) -> None:
+        self.base = normalize_base(base)
+
     def set_word_size(self, word_size: int | str) -> None:
         if isinstance(word_size, str):
             key = word_size.upper()
@@ -25,6 +29,7 @@ class ProgrammerCalculator:
         else:
             validate_word_size(word_size)
             self.word_size = word_size
+        self.value = wrap_to_word_size(self.value, self.word_size)
 
     def set_value(self, value: int) -> None:
         self.value = wrap_to_word_size(value, self.word_size)
