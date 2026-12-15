@@ -1,5 +1,9 @@
+from typing import Callable
+
 from calculator.converter import BaseConverter, validate_word_size, wrap_to_word_size
+from calculator.engine import ArithmeticEngine
 from calculator.parser import normalize_base
+
 
 WORD_SIZE_MAP = {
     "BYTE": 8,
@@ -16,6 +20,7 @@ class ProgrammerCalculator:
         self.value: int = 0
         self.history: list[str] = []
         self._converter = BaseConverter()
+        self._engine = ArithmeticEngine()
 
     def set_base(self, base: str) -> None:
         self.base = normalize_base(base)
@@ -36,3 +41,26 @@ class ProgrammerCalculator:
 
     def get_display(self) -> str:
         return self._converter.to_base(self.value, self.base, bits=self.word_size)
+    
+    def input_value(self, text: str) -> int:
+        self.value = self._converter.from_base(text, self.base, bits=self.word_size)
+        return self.value
+
+    def clear(self) -> None:
+        self.value = 0
+
+    def _apply_binary_op(self, op: Callable[[int, int], int], a: int, b: int) -> int:
+        self.value = wrap_to_word_size(op(a, b), self.word_size)
+        return self.value
+
+    def add(self, a: int, b: int) -> int:
+        return self._apply_binary_op(self._engine.add, a, b)
+
+    def subtract(self, a: int, b: int) -> int:
+        return self._apply_binary_op(self._engine.subtract, a, b)
+
+    def multiply(self, a: int, b: int) -> int:
+        return self._apply_binary_op(self._engine.multiply, a, b)
+
+    def divide(self, a: int, b: int) -> int:
+        return self._apply_binary_op(self._engine.divide, a, b)
